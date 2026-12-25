@@ -2,116 +2,86 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4f1e8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="わたしの日々"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f4f1e8">
 <title>わたしの日々｜手帳と感謝の日記</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#f4f1e8;--paper:#fffdf7;--ink:#39483f;--muted:#7b887d;--green:#8fa391;--green2:#e7eee5;--sand:#eee5d5;--line:#e4e4d9;--accent:#b58d69;--shadow:0 8px 28px #34463812}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif;line-height:1.6}
-button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}.app{max-width:1120px;margin:auto;padding:18px 18px 100px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 4px 22px}
-.brand{display:flex;align-items:center;gap:12px}.brandmark{width:46px;height:46px;border-radius:16px;background:var(--green2);display:grid;place-items:center;font-size:25px}.brand h1{font-family:Georgia,serif;font-size:25px;font-weight:500;letter-spacing:.03em;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.18em}
-.header-actions{display:flex;gap:8px}.iconbtn,.softbtn,.primary{border:1px solid var(--line);background:var(--paper);border-radius:13px;padding:9px 13px}.primary{background:var(--ink);color:white;border-color:var(--ink)}.softbtn.active{background:var(--green2);border-color:var(--green)}
-nav{display:flex;gap:8px;padding:6px;background:#eae9df;border-radius:16px;margin-bottom:20px;position:sticky;top:8px;z-index:5}
-nav button{flex:1;border:0;background:transparent;padding:11px 8px;border-radius:12px;color:var(--muted);font-size:14px}nav button.active{background:var(--paper);color:var(--ink);box-shadow:0 2px 8px #0000000a}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
-.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}.page-title{font-family:Georgia,serif;font-weight:500;font-size:29px;margin:2px 0 4px}.sub{color:var(--muted);font-size:13px;margin:0}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.monthnav{display:flex;align-items:center;gap:12px}.monthnav strong{font:500 23px Georgia,serif;min-width:140px;text-align:center}.monthnav button{border:1px solid var(--line);background:white;border-radius:10px;width:36px;height:36px}
-.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:18px}.weekday{text-align:center;color:var(--muted);font-size:12px;padding:7px 0}.day{min-height:76px;border:1px solid transparent;border-radius:13px;background:#faf9f3;padding:8px;text-align:left;position:relative}.day:hover{border-color:var(--green)}.day.today{background:var(--green2)}.day.selected{outline:2px solid var(--green);background:#f0f4ed}.day.muted{opacity:.35}.daynum{font-size:13px}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin:0 2px 2px}.daynote{display:block;font-size:10px;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;margin-top:4px}.dot{width:9px;height:9px;vertical-align:middle}.pageflip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 12px;background:#f7f7f0;border-radius:14px}.pageflip button{border:1px solid var(--line);background:white;border-radius:10px;padding:8px 12px}.pageflip .todaybtn{background:var(--green2);border-color:var(--green)}.flip-page{animation:pageIn .24s ease}@keyframes pageIn{from{opacity:.45;transform:translateX(10px)}to{opacity:1;transform:translateX(0)}}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{border:1px solid var(--line);border-radius:17px;padding:16px;background:#fffefa}.field.full{grid-column:1/-1}.field h3{font-size:15px;font-weight:600;margin:0 0 10px;display:flex;align-items:center;gap:8px}.field .hint{font-size:11px;color:var(--muted);margin:-5px 0 9px}
-input[type=text],textarea,select{width:100%;border:1px solid var(--line);background:#fff;border-radius:11px;padding:11px 12px;outline:none}textarea{min-height:92px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 3px #8fa39120}
-.stack{display:grid;gap:9px}.thanksrow{display:flex;align-items:center;gap:8px}.number{width:26px;height:26px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-size:12px;flex:none}
-.photoarea{border:1px dashed #b9c5b7;border-radius:13px;padding:14px;text-align:center;background:#fafbf7}.photos{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.photo{width:112px;height:112px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
-.stamps{display:flex;flex-wrap:wrap;gap:8px}.stamp{font-size:23px;border:1px solid var(--line);background:white;border-radius:12px;padding:7px 10px}.stamp.chosen{background:var(--green2);border-color:var(--green)}
-.actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:16px}.status{font-size:12px;color:var(--muted);align-self:center}.homegrid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.welcome{background:linear-gradient(135deg,#e8eee5,#f5f0e5);border:0}.welcome .page-title{font-size:34px}.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick button{background:#fffefa;border:1px solid var(--line);border-radius:16px;padding:17px;text-align:left}.quick b{display:block;margin-top:7px}.quick span{font-size:12px;color:var(--muted)}
-.settingsgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.setting{padding:16px;border:1px solid var(--line);border-radius:15px}.setting label{font-size:13px;display:block;margin-bottom:8px}.empty{padding:28px;text-align:center;color:var(--muted)}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
-body.font-round{font-family:"Hiragino Maru Gothic ProN","Yu Gothic",system-ui,sans-serif}body.font-serif{font-family:"Yu Mincho","Hiragino Mincho ProN",serif}body.font-simple{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
-body.theme-sage{--bg:#f0f3ec;--paper:#fcfdf9;--ink:#39483f;--green:#8fa391;--green2:#e4ede3;--sand:#eee9dc}
-body.theme-sand{--bg:#f4efe5;--paper:#fffdf8;--ink:#51483c;--green:#b3a184;--green2:#f0eadc;--sand:#eee2d0}
-body.theme-blue{--bg:#eef2f2;--paper:#fbfdfd;--ink:#3e5054;--green:#8ca9aa;--green2:#e2eeee;--sand:#e8ece8}
-@media(max-width:700px){.app{padding:10px 12px 90px}header{padding:9px 2px 16px}.brand h1{font-size:21px}.header-actions .softbtn{padding:8px}.panel{padding:16px;border-radius:18px}.page-title{font-size:25px}.day{min-height:57px;padding:5px}.daynote{display:none}.calendar{gap:3px}.formgrid,.homegrid,.settingsgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.weekday{font-size:11px}nav button{font-size:12px;padding:10px 2px}.monthnav strong{font-size:20px}.quick{grid-template-columns:1fr 1fr}}
+:root{--bg:#f4f1e8;--paper:#fffdf7;--ink:#39483f;--muted:#7b887d;--green:#8fa391;--line:#e4e9df;--accent:#344b3c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Maru Gothic ProN","Yu Gothic",sans-serif}
+.app{max-width:900px;margin:auto;padding:20px 16px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 22px}.brand{display:flex;align-items:center;gap:10px}.mark{font-size:26px;background:#e7eee4;border-radius:50%;padding:9px}.brand h1{font-family:Georgia,serif;font-size:24px;margin:0}.brand small{display:block;letter-spacing:.13em;color:var(--muted);font-size:10px;margin-top:4px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px;margin:14px 0;box-shadow:0 5px 20px #344b3c0a}
+h2{font-family:Georgia,serif;font-size:23px;margin:4px 0 14px}h3{font-size:16px;margin:0 0 12px}.muted,.hint{color:var(--muted);font-size:13px;line-height:1.6}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}input,textarea,select{font:inherit;width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:white;color:var(--ink)}textarea{min-height:84px;resize:vertical}
+button{font:inherit;border:1px solid var(--line);border-radius:12px;padding:11px 15px;background:#fff;color:var(--ink);cursor:pointer}button.primary{background:var(--accent);color:white;border-color:var(--accent)}button:disabled{opacity:.5}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1}.tabs .active{background:#e5ece2;border-color:#cbd8c9}
+.hidden{display:none!important}.datebar{display:flex;gap:10px;align-items:center;justify-content:space-between}.datebar input{max-width:180px}.thanks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.event{padding:10px;border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}.event strong{display:block}.status{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:560px){.app{padding:12px}.panel{padding:16px}.brand h1{font-size:21px}.thanks{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="app">
-<header>
- <div class="brand"><div class="brandmark">🌿</div><div><h1>わたしの日々</h1><small>PLANNER & GRATITUDE JOURNAL</small></div></div>
- <div class="header-actions"><button class="softbtn" id="exportBtn">書き出し</button><button class="softbtn" id="importBtn">読み込み</button><input id="importFile" type="file" accept="application/json" hidden></div>
-</header>
-<nav>
- <button data-tab="home" class="active">⌂ ホーム</button><button data-tab="calendar">▦ 手帳</button><button data-tab="diary">♡ 日記</button><button data-tab="settings">⚙ 設定</button>
-</nav>
-<main id="view"></main>
-<footer>小さな感謝を、今日の宝物に。　♡</footer>
+<header class="top"><div class="brand"><span class="mark">🌿</span><div><h1>わたしの日々</h1><small>PLANNER & GRATITUDE JOURNAL</small></div></div><span class="muted" id="userLabel"></span></header>
+
+<section class="panel" id="setupPanel">
+<h2>はじめの設定</h2><p class="muted">SupabaseのプロジェクトURLとPublishable keyを入力します。入力した情報はこの端末のブラウザ内に保存されます。</p>
+<label>Project URL</label><input id="projectUrl" placeholder="https://xxxxxxxx.supabase.co" autocomplete="off">
+<label>Publishable key</label><input id="publicKey" placeholder="sb_publishable_..." autocomplete="off">
+<div class="row" style="margin-top:14px"><button class="primary" id="saveConfig">設定を保存して接続</button><button id="showSetup">設定を表示</button></div>
+<p class="hint">Secret key（sb_secret_で始まる鍵）は絶対に入力しないでください。</p>
+</section>
+
+<section class="panel hidden" id="authPanel">
+<h2>あなたの手帳にログイン</h2><p class="muted">同じメールアドレスとパスワードでiPhone・iPadからログインできます。</p>
+<label>メールアドレス</label><input id="email" type="email" autocomplete="email" placeholder="メールアドレス">
+<label>パスワード</label><input id="password" type="password" autocomplete="current-password" placeholder="8文字以上">
+<div class="row" style="margin-top:16px"><button class="primary" id="signIn">ログイン</button><button id="signUp">新規登録</button></div><p class="status" id="authMessage"></p>
+</section>
+
+<main id="mainApp" class="hidden">
+<div class="tabs"><button class="active" data-tab="diary">♡ 日記</button><button data-tab="events">▦ 予定</button></div>
+<section id="diaryTab">
+<div class="panel">
+<div class="datebar"><div><div class="muted">YOUR DAILY PAGE</div><h2>今日のページ</h2></div><input id="entryDate" type="date"></div>
+<label>今日の日々の聖句</label><textarea id="verse" placeholder="心に残った聖句を書いてみましょう"></textarea>
+<label>聖句から考えたこと</label><textarea id="verseThought" placeholder="エホバについてどんなことを学べましたか？"></textarea>
+<label>聖書朗読</label><input id="reading" placeholder="例：詩編 23編">
+<label>朗読から考えたこと</label><textarea id="readingThought" placeholder="気づいたこと、実践したいこと"></textarea>
+<label>今日感謝したこと 3つ</label><div class="thanks"><input id="thanks1" placeholder="ひとつ目"><input id="thanks2" placeholder="ふたつ目"><input id="thanks3" placeholder="みっつ目"></div>
+<label>今日のひとこと</label><textarea id="topic" placeholder="今日の出来事や心に残ったこと"></textarea>
+<div class="row" style="margin-top:16px"><button class="primary" id="saveDiary">日記を保存</button><button id="loadDiary">読み込み</button></div><p class="status" id="diaryStatus">ログインするとクラウドに保存できます。</p>
+</div></section>
+<section id="eventsTab" class="hidden">
+<div class="panel"><h2>予定の手帳</h2><label>日付</label><input id="eventDate" type="date"><label>予定</label><input id="eventTitle" placeholder="予定の内容"><div class="row"><div><label>開始</label><input id="startTime" type="time"></div><div><label>終了</label><input id="endTime" type="time"></div></div><label>メモ</label><textarea id="eventNotes" placeholder="場所や持ち物など"></textarea><button class="primary" id="addEvent" style="margin-top:14px;width:100%">予定を保存</button><div id="eventList" style="margin-top:16px"></div><p class="status" id="eventStatus"></p></div>
+</section>
+<div class="row"><button id="logout">ログアウト</button><button id="changeConfig">接続設定</button></div>
+</main>
 </div>
 <script>
-const $=s=>document.querySelector(s);
-const now=new Date(); let selected=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-let shownMonth=new Date(now.getFullYear(),now.getMonth(),1), tab='home', currentStamp='♡';
-let entries={}; let photos={};
-const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const dateLabel=d=>`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`;
-const monthLabel=d=>`${d.getFullYear()}年 ${d.getMonth()+1}月`;
-const getEntry=()=>{const k=key(selected);if(!entries[k])entries[k]={verse:'',verseThought:'',reading:'',readingThought:'',thanks:['','',''],topic:'',schedule:'',stamp:'♡',color:'',updated:''};return entries[k]};
-function saveEntry(){const e=getEntry();e.updated=new Date().toISOString();entries[key(selected)]=e;localStorage.setItem('watashiEntries',JSON.stringify(entries));renderCalendarIfNeeded();$('#saveStatus')&&($('#saveStatus').textContent='保存しました ✓');}
-function load(){try{entries=JSON.parse(localStorage.getItem('watashiEntries')||'{}')}catch{entries={}}}
-function setTab(t){tab=t;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));render()}
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
-function goDay(n){selected=new Date(shownMonth.getFullYear(),shownMonth.getMonth(),n);setTab('diary')}
-function render(){if(tab==='home')home();if(tab==='calendar')calendar();if(tab==='diary')diary();if(tab==='settings')settings()}
-function home(){let e=getEntry();$('#view').innerHTML=`
-<div class="homegrid">
- <section class="panel welcome"><div class="eyebrow">A LITTLE MOMENT OF PEACE</div><h2 class="page-title">今日も、心に<br>やさしい一日を。</h2><p class="sub">${dateLabel(selected)}　♡</p><p style="margin-top:25px;color:#637466">今日の小さな喜びも、<br>感謝も、ここに残していこう。</p><button class="primary" id="writeToday">今日の日記を書く　→</button></section>
- <section class="panel"><div class="eyebrow">TODAY'S PLAN</div><h2 class="page-title" style="font-size:23px">今日の予定</h2><p class="sub">${dateLabel(selected)}</p><p style="white-space:pre-wrap;margin-top:14px">${escapeHtml(e.schedule||'予定を記入してみましょう。')}</p><button class="softbtn" id="openPlan">予定を編集</button></section>
-</div>
-<section class="panel"><div class="row"><div><div class="eyebrow">YOUR DAILY SPACE</div><h2 class="page-title" style="font-size:23px">今日のページ</h2></div><span style="font-size:28px">🍃</span></div><div class="quick">
-<button id="qcal">▦<b>マンスリー手帳</b><span>月の予定をひと目で</span></button>
-<button id="qdiary">♡<b>感謝の日記</b><span>今日の心を記録する</span></button>
-</div></section>
-<section class="panel"><div class="eyebrow">A NOTE TO YOURSELF</div><h2 class="page-title" style="font-size:22px">今日のひとこと</h2><p class="sub">${e.verse?escapeHtml(e.verse):'心に残った聖句を、日記に書き留めてみませんか。'}</p></section>`;
-$('#writeToday').onclick=()=>setTab('diary');$('#openPlan').onclick=()=>setTab('calendar');$('#qcal').onclick=()=>setTab('calendar');$('#qdiary').onclick=()=>setTab('diary')}
-function calendar(){let y=shownMonth.getFullYear(),m=shownMonth.getMonth(),first=new Date(y,m,1),start=first.getDay(),days=new Date(y,m+1,0).getDate();let cells='';
-for(let i=0;i<start;i++)cells+=`<div></div>`;
-for(let d=1;d<=days;d++){let dt=new Date(y,m,d),k=key(dt),e=entries[k],cls=(key(dt)===key(now)?'today ':'')+(key(dt)===key(selected)?'selected':'');cells+=`<button class="day ${cls}" data-day="${d}"><span class="daynum">${d}</span>${e&&((e.verse||e.topic||e.schedule))?`<span class="dot" style="background:${e.planColor||'#b58d69'}"></span>`:''}<span class="daynote">${e?escapeHtml(e.schedule||e.topic||e.verse):''}</span></button>`}
-$('#view').innerHTML=`<section class="panel"><div class="row"><div><div class="eyebrow">MONTHLY PLANNER</div><h2 class="page-title">手帳</h2><p class="sub">予定も、楽しみも、ひと月の中に。</p></div><div class="monthnav"><button id="prev">‹</button><strong>${monthLabel(shownMonth)}</strong><button id="next">›</button><button id="calendarToday" class="todaybtn">今日</button></div></div><div class="calendar">${['日','月','火','水','木','金','土'].map(x=>`<div class="weekday">${x}</div>`).join('')}${cells}</div></section>
-<section class="panel"><div class="eyebrow">SELECTED DAY</div><h2 class="page-title" style="font-size:23px">${dateLabel(selected)}</h2><label class="sub" for="schedule">予定・メモ</label><textarea id="schedule" placeholder="予定や楽しみを書いておこう…">${escapeHtml(getEntry().schedule||'')}</textarea><label class="sub" for="planColor" style="display:block;margin-top:10px">予定の色分け</label><select id="planColor"><option value="#b58d69">ベージュ・プライベート</option><option value="#7f9b83">グリーン・奉仕/集会</option><option value="#8a9eb5">ブルー・仕事</option><option value="#c58ca0">ピンク・家族/友人</option><option value="#b19ac4">ラベンダー・楽しみ</option></select><div class="actions"><span class="status" id="saveStatus"></span><button class="primary" id="savePlan">予定を保存</button><button class="softbtn" id="goDiary">日記を書く →</button></div></section>`;
-$('#prev').onclick=()=>{shownMonth=new Date(y,m-1,1);render()};$('#next').onclick=()=>{shownMonth=new Date(y,m+1,1);render()};$('#calendarToday').onclick=()=>{selected=new Date(now.getFullYear(),now.getMonth(),now.getDate());shownMonth=new Date(now.getFullYear(),now.getMonth(),1);render()};$('#planColor').value=getEntry().planColor||'#b58d69';document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{selected=new Date(y,m,+b.dataset.day);render()});$('#savePlan').onclick=()=>{let e=getEntry();e.schedule=$('#schedule').value;e.planColor=$('#planColor').value;entries[key(selected)]=e;saveEntry();calendar()};$('#goDiary').onclick=()=>setTab('diary')}
-function persistNow(){entries[key(selected)]=getEntry();localStorage.setItem('watashiEntries',JSON.stringify(entries))}
-function persistDiaryFields(){['verse','verseThought','reading','readingThought','topic'].forEach(id=>{if($('#'+id))getEntry()[id]=$('#'+id).value});if(document.querySelectorAll('.thanks').length){getEntry().thanks=[...document.querySelectorAll('.thanks')].map(x=>x.value)}persistNow()}
-function diary(){let e=getEntry();$('#view').innerHTML=`
-<section class="panel flip-page"><div class="row"><div><div class="eyebrow">DAILY GRATITUDE JOURNAL</div><h2 class="page-title">今日の日記</h2><p class="sub">心に残ったことを、ゆっくり言葉に。</p></div><input type="date" id="datePick" value="${key(selected)}" style="max-width:150px;border:1px solid var(--line);border-radius:10px;padding:8px"></div><h3 style="font:500 20px Georgia,serif;margin:18px 0 0">${dateLabel(selected)}</h3><div class="pageflip"><button id="diaryPrev">← 前の日</button><button id="diaryToday" class="todaybtn">今日にもどる</button><button id="diaryNext">次の日 →</button></div></section>
-<div class="formgrid">
-<section class="field"><h3>☀️ 日々の聖句</h3><p class="hint">聖句や参照箇所、心に響いた言葉</p><input type="text" id="verse" placeholder="例：詩編 34:18" value="${escapeAttr(e.verse)}"><textarea id="verseThought" placeholder="聖句から感じたこと、学んだこと…" style="margin-top:9px">${escapeHtml(e.verseThought)}</textarea></section>
-<section class="field"><h3>📖 聖書通読</h3><p class="hint">読んだ範囲と気づきを記録</p><input type="text" id="reading" placeholder="例：詩編 23-25編" value="${escapeAttr(e.reading)}"><textarea id="readingThought" placeholder="エホバについて学んだこと、心に残った点…" style="margin-top:9px">${escapeHtml(e.readingThought)}</textarea></section>
-<section class="field"><h3>♡ エホバへの感謝 3つ</h3><p class="hint">今日の小さな恵みも、大切に。</p><div class="stack">${[0,1,2].map(i=>`<div class="thanksrow"><span class="number">${i+1}</span><input type="text" class="thanks" data-i="${i}" placeholder="感謝したこと…" value="${escapeAttr(e.thanks?.[i]||'')}"></div>`).join('')}</div></section>
-<section class="field"><h3>✎ 今日のトピック</h3><p class="hint">出来事、会話、気持ち、思い出など</p><textarea id="topic" placeholder="今日あったことを自由に書いてみよう…">${escapeHtml(e.topic)}</textarea></section>
-<section class="field full"><h3>📷 今日の写真</h3><p class="hint">写真を添えて、思い出を残そう。</p><div class="photoarea"><input type="file" id="photoInput" accept="image/*" multiple><p class="sub">写真はこのブラウザ内に保存されます。</p></div><div class="photos" id="photos"></div></section>
-<section class="field full"><h3>🌼 今日のスタンプ</h3><div class="stamps">${['♡','🌿','🌷','🌼','🕊️','☕','⭐','🐈','🍀','🌸','🪻','✨','📖','🌞'].map(s=>`<button class="stamp ${e.stamp===s?'chosen':''}" data-stamp="${s}">${s}</button>`).join('')}</div></section>
-</div>
-<div class="actions"><span class="status" id="saveStatus">入力内容はこの端末のブラウザに保存できます。</span><button class="primary" id="saveDiary">この日記を保存　✓</button></div>`;
-$('#datePick').onchange=ev=>{let d=new Date(ev.target.value+'T12:00:00');if(!isNaN(d)){selected=d;shownMonth=new Date(d.getFullYear(),d.getMonth(),1);render()}};$('#diaryPrev').onclick=()=>{persistDiaryFields();selected.setDate(selected.getDate()-1);render()};$('#diaryNext').onclick=()=>{persistDiaryFields();selected.setDate(selected.getDate()+1);render()};$('#diaryToday').onclick=()=>{persistDiaryFields();selected=new Date(now.getFullYear(),now.getMonth(),now.getDate());shownMonth=new Date(now.getFullYear(),now.getMonth(),1);render()};
-['verse','verseThought','reading','readingThought','topic'].forEach(id=>$('#'+id).addEventListener('input',()=>{let v=$('#'+id).value;getEntry()[id]=v;persistNow()}));
-document.querySelectorAll('.thanks').forEach(el=>el.oninput=()=>{let a=getEntry().thanks||['','',''];a[+el.dataset.i]=el.value;getEntry().thanks=a;persistNow()});
-document.querySelectorAll('[data-stamp]').forEach(b=>b.onclick=()=>{currentStamp=b.dataset.stamp;getEntry().stamp=currentStamp;document.querySelectorAll('[data-stamp]').forEach(x=>x.classList.toggle('chosen',x===b))});
-$('#saveDiary').onclick=saveEntry;
-showPhotos();
-$('#photoInput').onchange=async ev=>{let files=[...ev.target.files];for(const f of files){if(!f.type.startsWith('image/'))continue;let data=await resizeImage(f);let arr=photos[key(selected)]||[];arr.push(data);photos[key(selected)]=arr;}localStorage.setItem('watashiPhotos',JSON.stringify(photos));showPhotos();$('#saveStatus').textContent='写真を追加しました。日記も保存してね。'};
-}
-function showPhotos(){let arr=photos[key(selected)]||[];let box=$('#photos');if(!box)return;box.innerHTML=arr.map((p,i)=>`<div style="position:relative"><img class="photo" src="${p}" alt="日記の写真"><button data-remove="${i}" style="position:absolute;right:4px;top:4px;border:0;border-radius:50%;background:#fff;padding:2px 7px">×</button></div>`).join('');box.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{arr.splice(+b.dataset.remove,1);photos[key(selected)]=arr;localStorage.setItem('watashiPhotos',JSON.stringify(photos));showPhotos()})}
-function resizeImage(file){return new Promise(resolve=>{let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),max=1400,scale=Math.min(1,max/Math.max(im.width,im.height));c.width=im.width*scale;c.height=im.height*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.78))};im.src=r.result};r.readAsDataURL(file)})}
-function settings(){$('#view').innerHTML=`<section class="panel"><div class="eyebrow">MAKE IT YOURS</div><h2 class="page-title">デザイン設定</h2><p class="sub">好きな色と文字で、心地よいページに。</p><div class="settingsgrid" style="margin-top:18px">
-<div class="setting"><label>テーマカラー</label><select id="theme"><option value="sage">セージグリーン</option><option value="sand">サンドベージュ</option><option value="blue">ミストブルー</option></select></div>
-<div class="setting"><label>文字の雰囲気</label><select id="font"><option value="round">やさしい丸み</option><option value="simple">すっきりシンプル</option><option value="serif">落ち着いた明朝体</option></select></div>
-</div><div class="actions"><button class="primary" id="saveSettings">設定を保存</button></div></section>
-<section class="panel"><h3 style="margin-top:0">iPhone・iPad間の自動同期</h3><p class="sub">自動同期には、両方の端末からアクセスできるクラウド保存先への接続が必要です。この初版は端末内保存とバックアップ読み込みに対応しています。クラウド接続はまだ有効化していません。</p></section><section class="panel"><h3 style="margin-top:0">データのバックアップ</h3><p class="sub">「書き出し」で日記・予定・写真をJSONファイルに保存できます。別の端末では、そのファイルを「読み込み」してください。</p><p class="sub" style="margin-top:10px">※このアプリのデータは現在、利用中のブラウザ内に保存されます。ブラウザのデータ削除や端末変更の前に、バックアップを取ってください。</p></section>`;let cfg=JSON.parse(localStorage.getItem('watashiSettings')||'{}');$('#theme').value=cfg.theme||'sage';$('#font').value=cfg.font||'round';$('#saveSettings').onclick=()=>{let c={theme:$('#theme').value,font:$('#font').value};localStorage.setItem('watashiSettings',JSON.stringify(c));applySettings();$('#saveSettings').textContent='保存しました ✓'}}
-function applySettings(){let c=JSON.parse(localStorage.getItem('watashiSettings')||'{}');document.body.className=`theme-${c.theme||'sage'} font-${c.font||'round'}`}
-function renderCalendarIfNeeded(){if(tab==='calendar')calendar()}
-function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function escapeAttr(s){return escapeHtml(s).replace(/`/g,'&#96;')}
-$('#exportBtn').onclick=()=>{let data={version:1,entries,photos,settings:JSON.parse(localStorage.getItem('watashiSettings')||'{}')};let blob=new Blob([JSON.stringify(data)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='watashi-no-hibi-backup.json';a.click();URL.revokeObjectURL(a.href)};
-$('#importBtn').onclick=()=>$('#importFile').click();
-$('#importFile').onchange=async ev=>{let f=ev.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(!d.entries)throw Error();if(!confirm('現在の記録に読み込んだデータを追加・反映します。続けますか？'))return;entries={...entries,...d.entries};photos={...photos,...(d.photos||{})};localStorage.setItem('watashiEntries',JSON.stringify(entries));localStorage.setItem('watashiPhotos',JSON.stringify(photos));if(d.settings)localStorage.setItem('watashiSettings',JSON.stringify(d.settings));applySettings();render();alert('読み込みました。')}catch{alert('このバックアップファイルは読み込めませんでした。')}ev.target.value=''};
-load();try{photos=JSON.parse(localStorage.getItem('watashiPhotos')||'{}')}catch{photos={}}applySettings();render();if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
+const $=id=>document.getElementById(id);
+let client=null,user=null;
+const today=()=>new Date().toLocaleDateString('sv-SE');
+$('entryDate').value=today();$('eventDate').value=today();
+function show(id,on=true){$(id).classList.toggle('hidden',!on)}
+function config(){return {url:localStorage.getItem('wj_url')||'',key:localStorage.getItem('wj_key')||''}}
+function connect(){const c=config();if(!c.url||!c.key){show('setupPanel');return false}try{client=supabase.createClient(c.url,c.key);show('setupPanel',false);show('authPanel');return true}catch(e){alert('接続設定を確認してください');return false}}
+$('saveConfig').onclick=()=>{const url=$('projectUrl').value.trim().replace(/\/$/,'');const key=$('publicKey').value.trim();if(!url.startsWith('https://')||!key.startsWith('sb_publishable_')){alert('Project URLとPublishable keyを確認してください。Secret keyは使いません。');return}localStorage.setItem('wj_url',url);localStorage.setItem('wj_key',key);connect()};
+$('showSetup').onclick=()=>{const c=config();$('projectUrl').value=c.url;$('publicKey').value=c.key;show('setupPanel')};
+$('changeConfig').onclick=()=>{const c=config();$('projectUrl').value=c.url;$('publicKey').value=c.key;show('setupPanel');window.scrollTo({top:0,behavior:'smooth'})};
+$('signUp').onclick=async()=>{const {data,error}=await client.auth.signUp({email:$('email').value.trim(),password:$('password').value});$('authMessage').textContent=error?error.message:'登録を受け付けました。確認メールが届いた場合はメール内の案内を完了してください。'};
+$('signIn').onclick=async()=>{const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('authMessage').textContent=error?error.message:'ログインしました。';if(data.user)start(data.user)};
+$('logout').onclick=async()=>{await client.auth.signOut();user=null;show('mainApp',false);show('authPanel')};
+async function start(u){user=u;$('userLabel').textContent=u.email;show('authPanel',false);show('mainApp');await loadDiary();await loadEvents()}
+function entryPayload(){return {user_id:user.id,entry_date:$('entryDate').value,verse_text:$('verse').value,verse_reflection:$('verseThought').value,reading_range:$('reading').value,reading_reflection:$('readingThought').value,gratitude:[$('thanks1').value,$('thanks2').value,$('thanks3').value],topic:$('topic').value}}
+$('saveDiary').onclick=async()=>{if(!user)return;const {error}=await client.from('journal_entries').upsert(entryPayload(),{onConflict:'user_id,entry_date'});$('diaryStatus').textContent=error?'保存できませんでした：'+error.message:'保存しました。別の端末からも同じアカウントで見られます。'};
+async function loadDiary(){if(!user)return;const {data,error}=await client.from('journal_entries').select('*').eq('user_id',user.id).eq('entry_date',$('entryDate').value).maybeSingle();if(error){$('diaryStatus').textContent='読み込みエラー：'+error.message;return}if(!data){['verse','verseThought','reading','readingThought','topic','thanks1','thanks2','thanks3'].forEach(x=>$(x).value='');$('diaryStatus').textContent='この日の記録はまだありません。';return}$('verse').value=data.verse_text||'';$('verseThought').value=data.verse_reflection||'';$('reading').value=data.reading_range||'';$('readingThought').value=data.reading_reflection||'';$('topic').value=data.topic||'';const g=Array.isArray(data.gratitude)?data.gratitude:[];['thanks1','thanks2','thanks3'].forEach((x,i)=>$(x).value=g[i]||'');$('diaryStatus').textContent='保存済みの日記を読み込みました。'}
+$('loadDiary').onclick=loadDiary;$('entryDate').onchange=loadDiary;
+$('addEvent').onclick=async()=>{const payload={user_id:user.id,event_date:$('eventDate').value,title:$('eventTitle').value.trim(),start_time:$('startTime').value||null,end_time:$('endTime').value||null,notes:$('eventNotes').value};if(!payload.title){alert('予定を入力してください');return}const {error}=await client.from('calendar_events').insert(payload);$('eventStatus').textContent=error?'保存できませんでした：'+error.message:'予定を保存しました。';if(!error){$('eventTitle').value='';$('eventNotes').value='';await loadEvents()}};
+async function loadEvents(){const {data,error}=await client.from('calendar_events').select('*').eq('user_id',user.id).eq('event_date',$('eventDate').value).order('start_time');if(error){$('eventStatus').textContent='読み込みエラー：'+error.message;return} $('eventList').innerHTML='';(data||[]).forEach(ev=>{const div=document.createElement('div');div.className='event';const time=[ev.start_time,ev.end_time].filter(Boolean).join('–');const strong=document.createElement('strong');strong.textContent=(time?time+'　':'')+ev.title;div.appendChild(strong);if(ev.notes){const p=document.createElement('p');p.className='muted';p.textContent=ev.notes;div.appendChild(p)}const del=document.createElement('button');del.textContent='削除';del.onclick=async()=>{if(confirm('この予定を削除しますか？')){await client.from('calendar_events').delete().eq('id',ev.id).eq('user_id',user.id);loadEvents()}};div.appendChild(del);$('eventList').appendChild(div)})}
+$('eventDate').onchange=loadEvents;
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));show('diaryTab',b.dataset.tab==='diary');show('eventsTab',b.dataset.tab==='events')});
+if(config().url&&config().key){connect();client.auth.getSession().then(({data})=>{if(data.session)start(data.session.user)})}else{$('projectUrl').value='';show('authPanel',false)}
 </script>
 </body></html>
